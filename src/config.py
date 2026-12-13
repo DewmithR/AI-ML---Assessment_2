@@ -6,6 +6,7 @@ from pathlib import Path
 
 # Project paths
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
 DATA_DIR = PROJECT_ROOT / "data"
 TRAIN_DIR = DATA_DIR / "train"
 TEST_DIR = DATA_DIR / "test"
@@ -41,6 +42,7 @@ LEARNING_RATE = 0.001
 OPTIMIZER_NAME = "Adam"
 WEIGHT_DECAY = 0.0
 NUM_WORKERS = 0
+RUN_NAME = "baseline"
 
 # Device
 DEVICE = torch.device(
@@ -48,8 +50,8 @@ DEVICE = torch.device(
 )
 
 
-# Set random seeds
 def set_seed(seed):
+    """Set random seeds for reproducible experiments."""
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -58,8 +60,8 @@ def set_seed(seed):
         torch.cuda.manual_seed_all(seed)
 
 
-# Configuration dictionary
 def get_config(**overrides):
+    """Return a fresh configuration dictionary with optional overrides."""
 
     config = {
         "seed": SEED,
@@ -81,6 +83,7 @@ def get_config(**overrides):
         "optimizer_name": OPTIMIZER_NAME,
         "weight_decay": WEIGHT_DECAY,
         "num_workers": NUM_WORKERS,
+        "run_name": RUN_NAME,
         "device": DEVICE,
     }
 

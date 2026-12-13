@@ -10,10 +10,9 @@ from src.config import set_seed
 def fit(model, train_loader, val_loader, cfg, class_weights=None):
     """
     Train and validate the CNN model.
-    Save the best model based on validation accuracy.
+    Save and reload the model from the last epoch.
     """
 
-    # Set random seed
     set_seed(cfg["seed"])
 
     device = cfg["device"]
@@ -21,14 +20,18 @@ def fit(model, train_loader, val_loader, cfg, class_weights=None):
     learning_rate = cfg["learning_rate"]
     weight_decay = cfg["weight_decay"]
     optimizer_name = cfg["optimizer_name"]
+    run_name = cfg["run_name"]
 
     model = model.to(device)
 
-    # Loss function
     if class_weights is not None:
         class_weights = class_weights.to(device)
 
+    # Training loss
     criterion = nn.CrossEntropyLoss(weight=class_weights)
+
+
+    val_criterion = nn.CrossEntropyLoss()
 
     # Optimizer
     if optimizer_name.lower() == "adam":
@@ -38,11 +41,8 @@ def fit(model, train_loader, val_loader, cfg, class_weights=None):
             weight_decay=weight_decay
         )
     else:
-        raise ValueError(
-            f"Unsupported optimizer: {optimizer_name}"
-        )
+        raise ValueError(f"Unsupported optimizer: {optimizer_name}")
 
-    # Training history
     history = {
         "train_loss": [],
         "val_loss": [],
@@ -50,23 +50,20 @@ def fit(model, train_loader, val_loader, cfg, class_weights=None):
         "val_acc": []
     }
 
-    # Checkpoint directory
     checkpoint_dir = Path(cfg["checkpoint_dir"])
     checkpoint_dir.mkdir(parents=True, exist_ok=True)
 
-    best_val_acc = 0.0
+    checkpoint_path = checkpoint_dir / f"{run_name}_last.pth"
 
     for epoch in range(epochs):
 
         # Training phase
         model.train()
-
         train_loss = 0.0
         train_correct = 0
         train_total = 0
 
         for images, labels in train_loader:
-
             images = images.to(device)
             labels = labels.to(device)
 
@@ -89,20 +86,17 @@ def fit(model, train_loader, val_loader, cfg, class_weights=None):
 
         # Validation phase
         model.eval()
-
         val_loss = 0.0
         val_correct = 0
         val_total = 0
 
         with torch.no_grad():
-
             for images, labels in val_loader:
-
                 images = images.to(device)
                 labels = labels.to(device)
 
                 outputs = model(images)
-                loss = criterion(outputs, labels)
+                loss = val_criterion(outputs, labels)
 
                 val_loss += loss.item() * images.size(0)
 
@@ -113,7 +107,6 @@ def fit(model, train_loader, val_loader, cfg, class_weights=None):
         val_loss /= val_total
         val_acc = val_correct / val_total
 
-        # Store history
         history["train_loss"].append(train_loss)
         history["val_loss"].append(val_loss)
         history["train_acc"].append(train_acc)
@@ -127,23 +120,29 @@ def fit(model, train_loader, val_loader, cfg, class_weights=None):
             f"Val Acc: {val_acc:.4f}"
         )
 
-        # Save best checkpoint
-        if val_acc > best_val_acc:
+        # Save current epoch checkpoint (overwrites previous epoch)
+        torch.save(
+            {
+                "epoch": epoch + 1,
+                "model_state_dict": model.state_dict(),
+                "optimizer_state_dict": optimizer.state_dict(),
+                "val_accuracy": val_acc,
+                "model_config": getattr(model, "config", None)
+            },
+            checkpoint_path
+        )
 
-            best_val_acc = val_acc
+        print("Current epoch checkpoint saved!")
 
-            torch.save(
-                {
-                    "epoch": epoch + 1,
-                    "model_state_dict": model.state_dict(),
-                    "optimizer_state_dict": optimizer.state_dict(),
-                    "val_accuracy": best_val_acc
-                },
-                checkpoint_dir / "best_model.pth"
-            )
 
-            print("Best model checkpoint saved!")
+    last_checkpoint = torch.load(
+        checkpoint_path,
+        map_location=device
+    )
 
-    print(f"\nBest Validation Accuracy: {best_val_acc:.4f}")
+    model.load_state_dict(last_checkpoint["model_state_dict"])
+
+    print(f"\nLast Epoch Restored: {last_checkpoint['epoch']}")
+    print(f"Checkpoint loaded: {checkpoint_path}")
 
     return history
