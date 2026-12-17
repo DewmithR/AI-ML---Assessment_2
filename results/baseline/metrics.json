@@ -1,0 +1,59 @@
+{
+  "experiment": "baseline",
+  "change_made": "none (reference model, no augmentation)",
+  "train_acc": 0.9801027516544758,
+  "val_acc": 0.564709980839575,
+  "train_val_gap": 0.4153927708149008,
+  "val_loss": 3.3005561570717554,
+  "val_precision_macro": 0.5891613952117564,
+  "val_recall_macro": 0.522575056589565,
+  "val_f1_macro": 0.5420183836639031,
+  "val_precision_per_class": {
+    "angry": 0.4839142091152815,
+    "disgust": 0.8157894736842105,
+    "fear": 0.4300126103404792,
+    "happy": 0.7484868863483524,
+    "neutral": 0.4753550543024227,
+    "sad": 0.4490950226244344,
+    "surprise": 0.7214765100671141
+  },
+  "val_recall_per_class": {
+    "angry": 0.4518147684605757,
+    "disgust": 0.3563218390804598,
+    "fear": 0.4163614163614164,
+    "happy": 0.7713097713097713,
+    "neutral": 0.5730110775427996,
+    "sad": 0.4109730848861284,
+    "surprise": 0.6782334384858044
+  },
+  "params": 1274375,
+  "epochs": 30,
+  "best_epoch": 17,
+  "seed": 42,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0,
+  "test_acc": 0.5624129283923098,
+  "test_loss": 3.3074603227560617,
+  "test_precision_macro": 0.5889423906471994,
+  "test_recall_macro": 0.5296041864218602,
+  "test_f1_macro": 0.5494430909590553,
+  "test_precision_per_class": {
+    "angry": 0.48590021691973967,
+    "disgust": 0.8103448275862069,
+    "fear": 0.41282565130260523,
+    "happy": 0.7324019344438474,
+    "neutral": 0.4887063655030801,
+    "sad": 0.43591979075850046,
+    "surprise": 0.7564979480164159
+  },
+  "test_recall_per_class": {
+    "angry": 0.46764091858037576,
+    "disgust": 0.42342342342342343,
+    "fear": 0.40234375,
+    "happy": 0.7683201803833145,
+    "neutral": 0.5790754257907542,
+    "sad": 0.40096230954290296,
+    "surprise": 0.6654632972322503
+  }
+}
