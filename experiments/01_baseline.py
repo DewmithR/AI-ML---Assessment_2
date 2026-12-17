@@ -12,25 +12,19 @@ from src.config import get_config, set_seed
 from src.data import get_loaders
 from src.models import FERCNN
 from src.train import fit
+from src.evaluate import evaluate, build_metrics, save_results
 
 
 def main():
-    # Load baseline configuration
     cfg = get_config(run_name="baseline")
-
-    # Set seed before creating the model
     set_seed(cfg["seed"])
-
-    # Load training and validation data
-    train_loader, val_loader, _ = get_loaders(
+    train_loader, val_loader, test_loader = get_loaders(
         cfg,
         augment=False
     )
 
-    # Create baseline CNN model
     model = FERCNN()
 
-    # Train the baseline model
     history = fit(
         model,
         train_loader,
@@ -56,6 +50,35 @@ def main():
     )
 
     print(f"Checkpoint saved at: {checkpoint_path}")
+
+    # Evaluate the trained model 
+    val_metrics = evaluate(model, val_loader)
+    test_metrics = evaluate(model, test_loader)  
+
+    metrics = build_metrics(
+        experiment="baseline",
+        change_made="none (reference model, no augmentation)",
+        history=history,
+        val_metrics=val_metrics,
+        model=model,
+        cfg=cfg,
+        test_metrics=test_metrics,
+    )
+    out_dir = save_results("baseline", history, metrics)
+
+    print(
+        f"Val  Acc: {val_metrics['accuracy']:.4f} | "
+        f"P: {val_metrics['precision']:.4f} | "
+        f"R: {val_metrics['recall']:.4f} | "
+        f"F1: {val_metrics['f1']:.4f}"
+    )
+    print(
+        f"Test Acc: {test_metrics['accuracy']:.4f} | "
+        f"P: {test_metrics['precision']:.4f} | "
+        f"R: {test_metrics['recall']:.4f} | "
+        f"F1: {test_metrics['f1']:.4f}"
+    )
+    print(f"Results saved to: {out_dir}")
 
 
 if __name__ == "__main__":
