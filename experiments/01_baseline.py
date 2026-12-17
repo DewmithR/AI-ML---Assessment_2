@@ -16,15 +16,22 @@ from src.evaluate import evaluate, build_metrics, save_results
 
 
 def main():
+    # Load baseline configuration
     cfg = get_config(run_name="baseline")
+
+    # Set seed before creating the model
     set_seed(cfg["seed"])
+
+    # Load training, validation and test data
     train_loader, val_loader, test_loader = get_loaders(
         cfg,
         augment=False
     )
 
+    # Create baseline CNN model
     model = FERCNN()
 
+    # Train the baseline model
     history = fit(
         model,
         train_loader,
@@ -51,9 +58,10 @@ def main():
 
     print(f"Checkpoint saved at: {checkpoint_path}")
 
-    # Evaluate the trained model 
+    # Evaluate the model restored by fit() on the validation and test sets
     val_metrics = evaluate(model, val_loader)
-    test_metrics = evaluate(model, test_loader)  
+    # Test set is evaluated for reporting only (baseline and final model)
+    test_metrics = evaluate(model, test_loader)
 
     metrics = build_metrics(
         experiment="baseline",
@@ -64,8 +72,12 @@ def main():
         cfg=cfg,
         test_metrics=test_metrics,
     )
+
+    
+    # to results/baseline/
     out_dir = save_results("baseline", history, metrics)
 
+    # Print final validation and test metrics
     print(
         f"Val  Acc: {val_metrics['accuracy']:.4f} | "
         f"P: {val_metrics['precision']:.4f} | "
