@@ -10,7 +10,9 @@ from src.config import set_seed
 def fit(model, train_loader, val_loader, cfg, class_weights=None):
     """
     Train and validate the CNN model.
-    Save and reload the model from the last epoch.
+    Saves the last epoch checkpoint (<run_name>_last.pth) and the best
+    validation accuracy checkpoint (<run_name>_best.pth), then restores
+    the best-validation weights before returning.
     """
 
     set_seed(cfg["seed"])
@@ -54,6 +56,10 @@ def fit(model, train_loader, val_loader, cfg, class_weights=None):
     checkpoint_dir.mkdir(parents=True, exist_ok=True)
 
     checkpoint_path = checkpoint_dir / f"{run_name}_last.pth"
+
+    # Best validation accuracy checkpoint (used for evaluation)
+    best_checkpoint_path = checkpoint_dir / f"{run_name}_best.pth"
+    best_val_acc = -1.0
 
     for epoch in range(epochs):
 
@@ -134,15 +140,32 @@ def fit(model, train_loader, val_loader, cfg, class_weights=None):
 
         print("Current epoch checkpoint saved!")
 
+        # Save best checkpoint when validation accuracy improves
+        if val_acc > best_val_acc:
+            best_val_acc = val_acc
+            torch.save(
+                {
+                    "epoch": epoch + 1,
+                    "model_state_dict": model.state_dict(),
+                    "optimizer_state_dict": optimizer.state_dict(),
+                    "val_accuracy": val_acc,
+                    "model_config": getattr(model, "config", None)
+                },
+                best_checkpoint_path
+            )
+            print(f"Best checkpoint saved! (Val Acc: {val_acc:.4f})")
 
-    last_checkpoint = torch.load(
-        checkpoint_path,
+
+    # Restore the best validation accuracy weights
+    best_checkpoint = torch.load(
+        best_checkpoint_path,
         map_location=device
     )
 
-    model.load_state_dict(last_checkpoint["model_state_dict"])
+    model.load_state_dict(best_checkpoint["model_state_dict"])
 
-    print(f"\nLast Epoch Restored: {last_checkpoint['epoch']}")
-    print(f"Checkpoint loaded: {checkpoint_path}")
+    print(f"\nBest Epoch Restored: {best_checkpoint['epoch']} "
+          f"(Val Acc: {best_checkpoint['val_accuracy']:.4f})")
+    print(f"Checkpoint loaded: {best_checkpoint_path}")
 
     return history

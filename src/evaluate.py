@@ -93,12 +93,15 @@ def build_metrics(experiment, change_made, history, val_metrics, model, cfg,
                   test_metrics=None):
     """Build the standard metrics dictionary for save_results().
 
-    train_acc / val_acc are taken from the final epoch of `history`, matching
-    the checkpoint train.fit() restores (last epoch). val precision/recall and
-    the confusion matrix come from `val_metrics` = evaluate(model, val_loader).
+    train.fit() restores the best-validation-accuracy epoch, so train_acc is
+    taken from that epoch of `history` (best_epoch = first epoch with the
+    highest val_acc). val_acc, precision/recall and the confusion matrix come
+    from `val_metrics` = evaluate(model, val_loader) on the restored weights.
     Pass test_metrics only for the baseline and the final model (Section 7).
     """
-    train_acc = history["train_acc"][-1]
+    # Best epoch = first epoch with the highest val_acc (same rule as fit())
+    best_idx = int(np.argmax(history["val_acc"]))
+    train_acc = history["train_acc"][best_idx]
     val_acc = val_metrics["accuracy"]
     metrics = {
         "experiment": experiment,
@@ -114,6 +117,7 @@ def build_metrics(experiment, change_made, history, val_metrics, model, cfg,
         "val_recall_per_class": val_metrics["recall_per_class"],
         "params": count_params(model),
         "epochs": cfg["epochs"],
+        "best_epoch": best_idx + 1,
         "seed": cfg["seed"],
         "batch_size": cfg["batch_size"],
         "learning_rate": cfg["learning_rate"],

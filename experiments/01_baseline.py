@@ -58,7 +58,14 @@ def main():
 
     print(f"Checkpoint saved at: {checkpoint_path}")
 
-    # Evaluate the model restored by fit() on the validation and test sets
+    # fit() restores the best-validation epoch, so evaluation uses those weights
+    best_checkpoint_path = (
+        Path(cfg["checkpoint_dir"])
+        / f"{cfg['run_name']}_best.pth"
+    )
+    print(f"Best checkpoint (used for evaluation): {best_checkpoint_path}")
+
+    # Evaluate the best-epoch model on the validation and test sets
     val_metrics = evaluate(model, val_loader)
     # Test set is evaluated for reporting only (baseline and final model)
     test_metrics = evaluate(model, test_loader)
@@ -73,7 +80,7 @@ def main():
         test_metrics=test_metrics,
     )
 
-    
+    # Save metrics, history, predictions, curves and confusion matrices
     # to results/baseline/
     out_dir = save_results("baseline", history, metrics)
 
@@ -90,6 +97,7 @@ def main():
         f"R: {test_metrics['recall']:.4f} | "
         f"F1: {test_metrics['f1']:.4f}"
     )
+    print(f"Best epoch: {metrics['best_epoch']}")
     print(f"Results saved to: {out_dir}")
 
 
