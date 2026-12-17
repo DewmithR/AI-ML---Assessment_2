@@ -41,22 +41,13 @@ def main():
 
     print("\nBaseline training completed!")
 
-    print(
-        f"Last Train Accuracy: "
-        f"{history['train_acc'][-1]:.4f}"
-    )
-
-    print(
-        f"Last Validation Accuracy: "
-        f"{history['val_acc'][-1]:.4f}"
-    )
-
-    checkpoint_path = (
-        Path(cfg["checkpoint_dir"])
-        / f"{cfg['run_name']}_last.pth"
-    )
-
-    print(f"Checkpoint saved at: {checkpoint_path}")
+    # fit() restores the first epoch with the highest validation accuracy
+    best_idx = history["val_acc"].index(max(history["val_acc"]))
+    print(f"Best epoch: {best_idx + 1}")
+    print(f"Best-epoch Train Accuracy: {history['train_acc'][best_idx]:.4f}")
+    print(f"Best-epoch Validation Accuracy: {history['val_acc'][best_idx]:.4f}")
+    print(f"Final-epoch Train Accuracy: {history['train_acc'][-1]:.4f}")
+    print(f"Final-epoch Validation Accuracy: {history['val_acc'][-1]:.4f}")
 
     # fit() restores the best-validation epoch, so evaluation uses those weights
     best_checkpoint_path = (
