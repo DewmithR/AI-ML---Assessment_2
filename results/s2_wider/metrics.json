@@ -1,0 +1,36 @@
+{
+  "experiment": "s2_wider",
+  "change_made": "architecture: batch normalisation + wider filters (64,128,256)",
+  "train_acc": 0.7301027516544758,
+  "val_acc": 0.580560877895837,
+  "train_val_gap": 0.1495418737586388,
+  "val_loss": 1.2022269049747296,
+  "val_precision_macro": 0.6048511364789151,
+  "val_recall_macro": 0.5278606717427125,
+  "val_f1_macro": 0.5491240398100298,
+  "val_precision_per_class": {
+    "angry": 0.46956521739130436,
+    "disgust": 0.7714285714285715,
+    "fear": 0.4318529862174579,
+    "happy": 0.8,
+    "neutral": 0.5477642276422764,
+    "sad": 0.4212121212121212,
+    "surprise": 0.7921348314606742
+  },
+  "val_recall_per_class": {
+    "angry": 0.47309136420525655,
+    "disgust": 0.3103448275862069,
+    "fear": 0.3443223443223443,
+    "happy": 0.7817047817047817,
+    "neutral": 0.5427995971802618,
+    "sad": 0.5755693581780539,
+    "surprise": 0.667192429022082
+  },
+  "params": 2731911,
+  "epochs": 30,
+  "best_epoch": 9,
+  "seed": 42,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0
+}
