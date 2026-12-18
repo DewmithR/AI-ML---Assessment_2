@@ -1,0 +1,36 @@
+{
+  "experiment": "s1_augmentation",
+  "change_made": "training augmentation enabled (augment=True); all other baseline settings unchanged",
+  "train_acc": 0.62652385928248,
+  "val_acc": 0.6113917435986762,
+  "train_val_gap": 0.015132115683803793,
+  "val_loss": 1.0607581868380997,
+  "val_precision_macro": 0.5917287090830089,
+  "val_recall_macro": 0.5639214117503755,
+  "val_f1_macro": 0.5706993515795873,
+  "val_precision_per_class": {
+    "angry": 0.5319949811794228,
+    "disgust": 0.5901639344262295,
+    "fear": 0.4925373134328358,
+    "happy": 0.7905362776025237,
+    "neutral": 0.5407685098406748,
+    "sad": 0.46954986760812,
+    "surprise": 0.7265500794912559
+  },
+  "val_recall_per_class": {
+    "angry": 0.5306633291614519,
+    "disgust": 0.41379310344827586,
+    "fear": 0.28205128205128205,
+    "happy": 0.8683298683298684,
+    "neutral": 0.581067472306143,
+    "sad": 0.5507246376811594,
+    "surprise": 0.7208201892744479
+  },
+  "params": 1274375,
+  "epochs": 30,
+  "best_epoch": 30,
+  "seed": 42,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0
+}
