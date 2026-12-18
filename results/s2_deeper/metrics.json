@@ -1,0 +1,36 @@
+{
+  "experiment": "s2_deeper",
+  "change_made": "architecture: batch normalisation + extra conv block (32,64,128,256)",
+  "train_acc": 0.9761842563566702,
+  "val_acc": 0.5972827033617837,
+  "train_val_gap": 0.3789015529948865,
+  "val_loss": 2.4656613233965294,
+  "val_precision_macro": 0.5905050209607893,
+  "val_recall_macro": 0.5637057517318869,
+  "val_f1_macro": 0.5742437013278476,
+  "val_precision_per_class": {
+    "angry": 0.5232876712328767,
+    "disgust": 0.6363636363636364,
+    "fear": 0.44709388971684055,
+    "happy": 0.7613488975356679,
+    "neutral": 0.5311091073038774,
+    "sad": 0.48604427333974976,
+    "surprise": 0.7482876712328768
+  },
+  "val_recall_per_class": {
+    "angry": 0.4780976220275344,
+    "disgust": 0.4827586206896552,
+    "fear": 0.3663003663003663,
+    "happy": 0.8135828135828136,
+    "neutral": 0.5931520644511581,
+    "sad": 0.5227743271221532,
+    "surprise": 0.6892744479495269
+  },
+  "params": 980679,
+  "epochs": 30,
+  "best_epoch": 18,
+  "seed": 42,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0
+}
