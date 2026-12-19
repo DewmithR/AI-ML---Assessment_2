@@ -1,0 +1,37 @@
+{
+  "experiment": "s3_weight_decay",
+  "change_made": "regularisation: weight_decay=0.0001 only (dropout=0.0, as baseline)",
+  "train_acc": 0.7873563218390804,
+  "val_acc": 0.5676711374325031,
+  "train_val_gap": 0.21968518440657736,
+  "val_loss": 1.4346292548594086,
+  "val_precision_macro": 0.5735733909764206,
+  "val_recall_macro": 0.5298630628408231,
+  "val_f1_macro": 0.5424915045949978,
+  "val_precision_per_class": {
+    "angry": 0.43941109852774635,
+    "disgust": 0.7291666666666666,
+    "fear": 0.44583987441130296,
+    "happy": 0.7482154445165476,
+    "neutral": 0.48169717138103163,
+    "sad": 0.47021546261089986,
+    "surprise": 0.7004680187207488
+  },
+  "val_recall_per_class": {
+    "angry": 0.4856070087609512,
+    "disgust": 0.40229885057471265,
+    "fear": 0.34676434676434675,
+    "happy": 0.799029799029799,
+    "neutral": 0.5830815709969789,
+    "sad": 0.38405797101449274,
+    "surprise": 0.7082018927444795
+  },
+  "params": 1274375,
+  "epochs": 30,
+  "best_epoch": 8,
+  "seed": 42,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "dropout": 0.0
+}

@@ -1,0 +1,37 @@
+{
+  "experiment": "s3_dropout",
+  "change_made": "regularisation: dropout=0.5 in classifier head only (weight_decay=0.0, as baseline)",
+  "train_acc": 0.6625304771856496,
+  "val_acc": 0.574290193346107,
+  "train_val_gap": 0.08824028383954263,
+  "val_loss": 1.1942336418200528,
+  "val_precision_macro": 0.6094172283611792,
+  "val_recall_macro": 0.5078698795815526,
+  "val_f1_macro": 0.5194337408147774,
+  "val_precision_per_class": {
+    "angry": 0.46561443066516345,
+    "disgust": 0.9444444444444444,
+    "fear": 0.44550669216061184,
+    "happy": 0.7301980198019802,
+    "neutral": 0.4933444259567388,
+    "sad": 0.46588235294117647,
+    "surprise": 0.7209302325581395
+  },
+  "val_recall_per_class": {
+    "angry": 0.5168961201501877,
+    "disgust": 0.19540229885057472,
+    "fear": 0.2844932844932845,
+    "happy": 0.8177408177408177,
+    "neutral": 0.5971802618328298,
+    "sad": 0.40993788819875776,
+    "surprise": 0.7334384858044164
+  },
+  "params": 1274375,
+  "epochs": 30,
+  "best_epoch": 8,
+  "seed": 42,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0,
+  "dropout": 0.5
+}
