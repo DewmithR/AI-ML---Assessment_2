@@ -1,39 +1,52 @@
+
 import cv2
 from face_detector import detect_faces
 
-cap = cv2.VideoCapture(0)
 
-if not cap.isOpened():
-    print("Error: Cannot open webcam")
-    exit()
+def main():
+    cap = cv2.VideoCapture(0)
 
-print("Press Q to close")
+    if not cap.isOpened():
+        print("Error: Cannot open webcam")
+        return
 
-while True:
-    ret, frame = cap.read()
+    print("Press Q to close")
 
-    if not ret:
-        break
+    while True:
+        ret, frame = cap.read()
 
-    faces = detect_faces(frame)
+        if not ret:
+            break
 
-    for (x, y, w, h) in faces:
-        cv2.rectangle(frame, (x, y), (x + w, y + h), (0, 255, 0), 2)
+        faces = detect_faces(frame)
 
-    cv2.putText(
-        frame,
-        f"Faces: {len(faces)}",
-        (10, 30),
-        cv2.FONT_HERSHEY_SIMPLEX,
-        1,
-        (0, 255, 0),
-        2
-    )
+        for (x, y, w, h) in faces:
+            cv2.rectangle(
+                frame,
+                (x, y),
+                (x + w, y + h),
+                (0, 255, 0),
+                2
+            )
 
-    cv2.imshow("Face Detection Test", frame)
+        cv2.putText(
+            frame,
+            f"Faces: {len(faces)}",
+            (10, 30),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            1,
+            (0, 255, 0),
+            2
+        )
 
-    if cv2.waitKey(1) & 0xFF == ord("q"):
-        break
+        cv2.imshow("Face Detection Test", frame)
 
-cap.release()
-cv2.destroyAllWindows()
+        if cv2.waitKey(1) & 0xFF == ord("q"):
+            break
+
+    cap.release()
+    cv2.destroyAllWindows()
+
+
+if __name__ == "__main__":
+    main()
