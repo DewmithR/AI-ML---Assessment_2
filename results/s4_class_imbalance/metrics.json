@@ -1,0 +1,36 @@
+{
+  "experiment": "s4_class_imbalance",
+  "change_made": "WeightedRandomSampler",
+  "train_acc": 0.9836293974225009,
+  "val_acc": 0.5406723567322766,
+  "train_val_gap": 0.44295704069022424,
+  "val_loss": 3.6362672355859833,
+  "val_precision_macro": 0.5396592689072334,
+  "val_recall_macro": 0.5134290776053467,
+  "val_f1_macro": 0.5230699321488926,
+  "val_precision_per_class": {
+    "angry": 0.43675417661097854,
+    "disgust": 0.6129032258064516,
+    "fear": 0.42754662840746055,
+    "happy": 0.7104221635883905,
+    "neutral": 0.44172297297297297,
+    "sad": 0.4500601684717208,
+    "surprise": 0.6982055464926591
+  },
+  "val_recall_per_class": {
+    "angry": 0.45807259073842305,
+    "disgust": 0.4367816091954023,
+    "fear": 0.36385836385836384,
+    "happy": 0.7463617463617463,
+    "neutral": 0.526686807653575,
+    "sad": 0.38716356107660455,
+    "surprise": 0.6750788643533123
+  },
+  "params": 1274375,
+  "epochs": 30,
+  "best_epoch": 24,
+  "seed": 42,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0
+}
