@@ -1,6 +1,6 @@
 
 import cv2
-from face_detector import detect_faces
+from  app.face_detector import detect_faces
 
 
 def main():
