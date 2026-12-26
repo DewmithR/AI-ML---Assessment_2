@@ -1,0 +1,62 @@
+{
+  "experiment": "final_model",
+  "change_made": "final model = S1 augmentation (augment=True for training), baseline-v1 settings otherwise; evaluated once on the test set",
+  "train_acc": 0.62652385928248,
+  "val_acc": 0.6113917435986762,
+  "train_val_gap": 0.015132115683803793,
+  "val_loss": 1.0607582204559085,
+  "val_precision_macro": 0.5917287090830089,
+  "val_recall_macro": 0.5639214117503755,
+  "val_f1_macro": 0.5706993515795873,
+  "val_precision_per_class": {
+    "angry": 0.5319949811794228,
+    "disgust": 0.5901639344262295,
+    "fear": 0.4925373134328358,
+    "happy": 0.7905362776025237,
+    "neutral": 0.5407685098406748,
+    "sad": 0.46954986760812,
+    "surprise": 0.7265500794912559
+  },
+  "val_recall_per_class": {
+    "angry": 0.5306633291614519,
+    "disgust": 0.41379310344827586,
+    "fear": 0.28205128205128205,
+    "happy": 0.8683298683298684,
+    "neutral": 0.581067472306143,
+    "sad": 0.5507246376811594,
+    "surprise": 0.7208201892744479
+  },
+  "params": 1274375,
+  "epochs": 30,
+  "best_epoch": 30,
+  "seed": 42,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0,
+  "test_acc": 0.6120089161326274,
+  "test_loss": 1.0585064460687168,
+  "test_precision_macro": 0.588174886666929,
+  "test_recall_macro": 0.5699939379645874,
+  "test_f1_macro": 0.5741935785082887,
+  "test_precision_per_class": {
+    "angry": 0.5378704720087816,
+    "disgust": 0.5319148936170213,
+    "fear": 0.5,
+    "happy": 0.7820773930753564,
+    "neutral": 0.5570209464701319,
+    "sad": 0.4574111334674715,
+    "surprise": 0.7509293680297398
+  },
+  "test_recall_per_class": {
+    "angry": 0.511482254697286,
+    "disgust": 0.45045045045045046,
+    "fear": 0.3037109375,
+    "happy": 0.8658399098083427,
+    "neutral": 0.5823195458231955,
+    "sad": 0.5469125902165196,
+    "surprise": 0.7292418772563177
+  },
+  "source_experiment": "s1_augmentation",
+  "checkpoint": "checkpoints/final_model.pth",
+  "checkpoint_epoch": 30
+}
