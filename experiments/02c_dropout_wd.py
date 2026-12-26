@@ -1,22 +1,8 @@
-"""S3 ablation: regularisation (dropout + weight decay).
+"""S3 ablation: dropout and weight decay.
 
-Owner: Udara
-
-Change vs baseline-v1: only the regularisation settings, passed as
-arguments (FERCNN(dropout=...) and get_config(weight_decay=...)).
-Everything else stays as the baseline: model architecture, augment=False,
-no weighted sampler, Adam lr 0.001, batch size 64, 30 epochs, seed 42,
-same train/val split. fit() restores the best-validation-accuracy epoch.
-Validation only; the test set is not used.
-
-Variants (one factor at a time, then combined):
-    s3_dropout      dropout=0.5 in the classifier head, weight_decay=0
-    s3_weight_decay dropout=0.0, weight_decay=1e-4 (Adam L2 penalty)
-    s3_dropout_wd   dropout=0.5 + weight_decay=1e-4
-
-Usage:
-    python -u experiments/02c_dropout_wd.py                 # all three
-    python -u experiments/02c_dropout_wd.py --only s3_dropout
+Change vs baseline: dropout=0.5 and/or weight_decay=1e-4, one at a time then combined.
+Everything else stays the same (model, optimiser, epochs, seed, split).
+Validation only; test set is not used.
 """
 
 import argparse
