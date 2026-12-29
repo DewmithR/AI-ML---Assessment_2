@@ -1,18 +1,4 @@
-"""Evaluation utilities: metrics, plots, saving and comparing experiment results.
-
-Owner: Udara
-
-Shared interface (see team plan, Section 4):
-    evaluate(model, loader)                     -> dict of metrics
-    plot_curves(history, path)                  -> saves training/validation curves
-    plot_confusion_matrix(y_true, y_pred, path) -> saves confusion matrix
-    save_results(name, history, metrics)        -> results/<name>/metrics.json + figures
-    compare_results(results_dir)                -> comparison table (pandas DataFrame)
-
-Extra helpers (optional, do not change the agreed signatures above):
-    count_params(model)                         -> number of trainable parameters
-    build_metrics(...)                          -> standard metrics.json dictionary
-"""
+"""Evaluation utilities: metrics, plots, saving and comparing experiment results."""
 
 import json
 from pathlib import Path
