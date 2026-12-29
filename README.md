@@ -8,13 +8,15 @@ Facial Expression Recognition (FER2013) using a PyTorch CNN, with a real-time we
 
 ## 1. Setup
 
+Tested with Python 3.13.14.
+
 ```powershell
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Dependencies are listed in `requirements.txt` (PyTorch, torchvision, NumPy, pandas, matplotlib, seaborn, scikit-learn, Pillow, OpenCV, tqdm). **OpenCV is pinned to `opencv-python==4.10.0.84`** because OpenCV 5.x removed `cv2.CascadeClassifier` and the bundled Haar cascade XML used by `app/face_detector.py`.
+Dependencies are listed in `requirements.txt` (PyTorch, torchvision, NumPy, pandas, matplotlib, seaborn, scikit-learn, Pillow, OpenCV, tqdm). OpenCV is pinned to opencv-python==4.10.0.84 because OpenCV 5.x moved cv2.CascadeClassifier to the contrib modules, and app/face_detector.py depends on it.
 
 ## 2. Dataset (not included in the repo / ZIP)
 
@@ -41,7 +43,7 @@ foreach ($s in "train","test") { foreach ($d in Get-ChildItem data\$s -Directory
 - `src/models.py` — configurable `FERCNN` baseline CNN
 - `src/train.py` — training/validation loop; saves `_last.pth` and best-validation `_best.pth` in `checkpoints/`
 - `src/evaluate.py` — accuracy/precision/recall, curves, confusion matrices, `save_results`, `compare_results`
-- `experiments/` — data exploration, baseline run, and S1–S4 ablations
+- `experiments/` — data exploration, baseline run, S1–S4 ablations, and final test evaluation
 - `app/` — webcam capture, face detection, preprocessing/inference, real-time loop
 - `results/` — saved metrics, predictions, curves and confusion matrices per experiment
 
@@ -69,6 +71,14 @@ Comparison table (validation results, saved to `results/comparison.csv`):
 
 ```powershell
 python -c "from src.evaluate import compare_results; print(compare_results())"
+```
+
+### Final model and test evaluation
+
+S1 augmentation was selected on validation results, and its best-validation checkpoint (`checkpoints/s1_augmentation_best.pth`, produced by `02a_augmentation.py`) was copied to `checkpoints/final_model.pth`. The final test-set evaluation (run once, for reporting only) loads that checkpoint and saves results to `results/final_model/`:
+
+```powershell
+python experiments/03_final_evaluation.py
 ```
 
 Real-time webcam app:
